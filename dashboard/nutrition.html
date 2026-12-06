@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Checkup — Nutrition & Body Composition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-page="nutrition">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div>
+          <a href="/" class="page-back">← Dashboard</a>
+          <h2 class="page-title">Nutrition & Body Composition</h2>
+          <p class="page-subtitle">How intake, activity, and recovery shape your trend weight and body fat</p>
+        </div>
+        <div class="range-control" role="group" aria-label="Time range">
+          <button class="range-btn" data-days="30">30d</button>
+          <button class="range-btn active" data-days="90">90d</button>
+          <button class="range-btn" data-days="180">180d</button>
+        </div>
+      </header>
+
+      <section class="stats-grid" id="stats-grid"></section>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Weight & Body Fat</h3>
+          <p class="desc">MacroFactor trend weight and scale body fat %</p>
+          <div class="chart-wrap tall">
+            <canvas id="bodyChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Macro Split</h3>
+          <p class="desc">Average calories from protein, fat, and carbs</p>
+          <div class="macro-bars" id="macro-bars"></div>
+          <div class="chart-wrap short" style="margin-top:1rem;">
+            <canvas id="macroDonut"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Calories vs Expenditure</h3>
+          <p class="desc">Daily intake against MacroFactor estimated TDEE</p>
+          <div class="chart-wrap tall">
+            <canvas id="calorieChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Protein & Fiber</h3>
+          <p class="desc">Key drivers for satiety and body composition</p>
+          <div class="chart-wrap tall">
+            <canvas id="proteinChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="activity-overlay-card">
+          <h3>Activity Overlay</h3>
+          <p class="desc">Steps, active energy, and exercise minutes from Apple Health</p>
+          <div class="chart-wrap tall">
+            <canvas id="activityChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Heart Rate & Recovery</h3>
+          <p class="desc">Average and resting heart rate alongside calorie intake</p>
+          <div class="chart-wrap tall">
+            <canvas id="hrChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 grid-2-paired" id="nutrition-paired-grid">
+        <div class="card card-paired card-paired-flex">
+          <h3>Correlations</h3>
+          <p class="desc">How nutrition and activity relate to body composition</p>
+          <div class="card-scroll-body">
+            <div class="corr-grid" id="corr-grid"></div>
+          </div>
+        </div>
+        <div class="card card-paired card-paired-flex">
+          <h3>Top Logged Foods (30d)</h3>
+          <p class="desc">Most frequent MacroFactor entries</p>
+          <div class="card-scroll-body">
+            <ul class="food-list" id="food-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h3>Insights</h3>
+        <p class="desc">Automated takeaways from your combined data</p>
+        <div class="insights" id="insights"></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

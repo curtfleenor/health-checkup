@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Checkup — Sleep Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-page="sleep">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div>
+          <a href="/" class="page-back">← Dashboard</a>
+          <h2 class="page-title">Sleep Analysis</h2>
+          <p class="page-subtitle" id="sleep-subtitle">Apple Watch sleep stages and nightly trends</p>
+        </div>
+        <div class="range-control" role="group" aria-label="Time range">
+          <button class="range-btn" data-days="7">7d</button>
+          <button class="range-btn active" data-days="30">30d</button>
+          <button class="range-btn" data-days="90">90d</button>
+        </div>
+      </header>
+
+      <section class="sleep-stats" id="sleep-stats"></section>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Nightly Sleep</h3>
+          <p class="desc">Hours asleep by stage, with goal line</p>
+          <div class="chart-wrap tall">
+            <canvas id="sleepDailyChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Period Comparison</h3>
+          <p class="desc" id="sleep-wow-desc">Compared to prior period</p>
+          <div class="wow-bars" id="sleep-wow-bars"></div>
+          <div class="chart-wrap short" style="margin-top:1rem;">
+            <canvas id="sleepStageChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 grid-2-paired" style="margin-top:1.25rem;">
+        <div class="card card-paired">
+          <h3>Nightly Breakdown</h3>
+          <p class="desc">Sleep stages and timing per night</p>
+          <div class="card-scroll-body">
+            <div class="table-wrap">
+              <table class="sleep-table" id="sleep-daily-table">
+                <thead>
+                  <tr><th>Night</th><th>Asleep</th><th>Deep</th><th>REM</th><th>Awake</th><th>Bed→Wake</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card card-paired card-paired-anchor">
+          <h3>Sleep Insights</h3>
+          <p class="desc">What the data shows</p>
+          <div class="card-scroll-body">
+            <div class="insights" id="sleep-insights"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

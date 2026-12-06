@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Checkup — Workouts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-page="workouts">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div>
+          <a href="/" class="page-back">← Dashboard</a>
+          <h2 class="page-title">Workout Analysis</h2>
+          <p class="page-subtitle" id="workout-subtitle">FitBod strength and cardio training trends</p>
+        </div>
+        <div class="range-control" role="group" aria-label="Time range">
+          <button class="range-btn" data-days="30">30d</button>
+          <button class="range-btn active" data-days="90">90d</button>
+          <button class="range-btn" data-days="180">180d</button>
+        </div>
+      </header>
+
+      <section class="workout-stats" id="workout-stats"></section>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Training Activity</h3>
+          <p class="desc">Daily sessions and strength volume</p>
+          <div class="chart-wrap tall">
+            <canvas id="workoutDailyChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Period Comparison</h3>
+          <p class="desc" id="workout-wow-desc">Compared to prior period</p>
+          <div class="wow-bars" id="workout-wow-bars"></div>
+          <div class="chart-wrap short" style="margin-top:1rem;">
+            <canvas id="workoutTypeChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h3>Top Exercises</h3>
+        <p class="desc">Most logged strength exercises in the selected window</p>
+        <div class="chart-wrap tall">
+          <canvas id="workoutTopChart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2 grid-2-paired" style="margin-top:1.25rem;">
+        <div class="card card-paired">
+          <h3>Recent Sessions</h3>
+          <p class="desc">Strength and cardio sessions</p>
+          <div class="card-scroll-body">
+            <div class="table-wrap">
+              <table class="workout-table" id="workout-session-table">
+                <thead>
+                  <tr><th>Date</th><th>Type</th><th>Sets</th><th>Volume</th><th>Distance</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card card-paired card-paired-anchor">
+          <h3>Workout Insights</h3>
+          <p class="desc">What the data shows</p>
+          <div class="card-scroll-body">
+            <div class="insights" id="workout-insights"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

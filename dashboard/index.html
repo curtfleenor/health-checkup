@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Checkup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content main-content-home">
+      <header class="header header-home">
+        <div>
+          <h2 class="page-title">Health Checkup</h2>
+          <p class="page-subtitle">MacroFactor, Apple Health, and FitBod — choose an area to explore</p>
+        </div>
+      </header>
+
+      <nav class="home-grid" aria-label="Dashboard sections">
+        <a href="/nutrition" class="home-tile home-tile-nutrition">
+          <span class="home-tile-icon" aria-hidden="true">◈</span>
+          <span class="home-tile-label">Nutrition & Body Composition</span>
+          <span class="home-tile-desc" id="tile-nutrition-desc">Intake, macros, weight trends, and correlations</span>
+        </a>
+        <a href="/heart" class="home-tile home-tile-heart">
+          <span class="home-tile-icon" aria-hidden="true">♥</span>
+          <span class="home-tile-label">Heart Analysis</span>
+          <span class="home-tile-desc" id="tile-heart-desc">Heart rate, resting HR, and HRV trends</span>
+        </a>
+        <a href="/sleep" class="home-tile home-tile-sleep">
+          <span class="home-tile-icon" aria-hidden="true">☽</span>
+          <span class="home-tile-label">Sleep Analysis</span>
+          <span class="home-tile-desc" id="tile-sleep-desc">Nightly sleep stages and recovery patterns</span>
+        </a>
+        <a href="/workouts" class="home-tile home-tile-workouts">
+          <span class="home-tile-icon" aria-hidden="true">⚡</span>
+          <span class="home-tile-label">Workouts</span>
+          <span class="home-tile-desc" id="tile-workouts-desc">FitBod strength and cardio training</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Personal health records and exports (kept local; ask before adding)
+Inbox/
+data/
+heart-rate-week.html
+
+# Third-party clone with its own git repo (the-momentum/apple-health-mcp-server)
+# Also contains applehealth.duckdb (personal AH records) and config/.env
+apple-health-mcp-server/
+
+# Environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Databases and logs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.duckdb
+*.log
+logs/
+
+# Build / JS
+dist/
+build/
+.next/
+node_modules/
+
+# macOS
+.DS_Store

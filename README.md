@@ -44,7 +44,7 @@ Health Checkup/
 Install Python dependencies:
 
 ```bash
-cd "/Users/curtfleenor/Projects/Health Checkup"
+cd "/Users/.../Projects/Health Checkup"
 pip3 install -r requirements.txt
 ```
 

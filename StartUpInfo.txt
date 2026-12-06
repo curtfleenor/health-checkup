@@ -4,7 +4,7 @@ Start Dashboard: python3 ./src/dashboard_server.py --open
 
 Manual re-importing after a new export
 
-cd "/Users/curtfleenor/Projects/Health Checkup/apple-health-mcp-server"
+cd "/Users/.../Projects/Health Checkup/apple-health-mcp-server"
 uv run scripts/duckdb_importer.py
 
 Update config/.env if the XML path changes. The MCP server must be disabled during import (DuckDB locks the file).
